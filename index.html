@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATS CV Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="gfonts" rel="stylesheet" href="">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/cv.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>ATS CV Builder</h1>
+    <button class="primary" id="btnPrint" title="Abre el diálogo de impresión: elige «Guardar como PDF»">Exportar PDF</button>
+    <button id="btnSave">Descargar JSON</button>
+    <label class="btn">Importar JSON<input type="file" id="fileImport" accept="application/json,.json"></label>
+    <button id="btnReset" class="danger">Restablecer</button>
+    <span class="spacer"></span>
+    <span class="status" id="status">Guardado automático</span>
+  </header>
+
+  <div class="layout">
+    <aside class="editor">
+      <nav class="tabs">
+        <button data-tab="content" class="active">Contenido</button>
+        <button data-tab="format">Formato</button>
+        <button data-tab="data">Datos</button>
+      </nav>
+      <div class="panel active" id="panel-content"></div>
+      <div class="panel" id="panel-format"></div>
+      <div class="panel" id="panel-data">
+        <p class="hint">El CV completo (contenido + formato) en JSON. Puedes editarlo aquí directamente y pulsar «Aplicar».</p>
+        <div class="add-row" style="margin-bottom:8px">
+          <button id="btnApplyJson" class="primary">Aplicar JSON</button>
+          <button id="btnCopyJson">Copiar</button>
+        </div>
+        <textarea id="jsonArea" spellcheck="false"></textarea>
+      </div>
+    </aside>
+
+    <main class="preview" id="preview">
+      <div class="preview-bar">
+        <button class="icon" data-zoom="-0.1">−</button>
+        <span id="zoomLabel">100%</span>
+        <button class="icon" data-zoom="0.1">+</button>
+        <button data-zoom="fit">Ajustar</button>
+        <span class="pages" id="pageCount"></span>
+      </div>
+      <div class="scaler-box" id="scalerBox">
+        <div class="scaler" id="scaler">
+          <div id="cv"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/default-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
